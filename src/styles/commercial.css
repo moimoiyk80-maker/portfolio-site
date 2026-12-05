@@ -227,3 +227,32 @@
   .commercial-product-comparison .commercial-evidence, .commercial-order-comparison .commercial-evidence { max-width: 416px; width: 100%; justify-self: center; }
   .commercial-consult-cta { width: 100%; }
 }
+
+/* Procurement case and companion evidence */
+.commercial-mro-comparison {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  align-items: start;
+}
+.commercial-account-addition,
+.commercial-cart-feedback {
+  border-top: 1px solid #e2e4e6;
+  padding-top: 24px;
+  margin-top: 32px;
+  align-items: center;
+}
+.commercial-account-addition .commercial-evidence {
+  width: min(100%, 300px);
+  justify-self: center;
+}
+.commercial-cart-feedback .commercial-evidence {
+  width: min(100%, 360px);
+  justify-self: center;
+}
+@media (max-width: 760px) {
+  .commercial-mro-comparison {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+}

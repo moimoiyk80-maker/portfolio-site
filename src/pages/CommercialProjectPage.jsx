@@ -4,10 +4,10 @@ import Container from "../components/common/Container";
 import PageLayout from "../components/layout/PageLayout";
 import "../styles/commercial.css";
 
-function Evidence({ file, alt, caption, className = "" }) {
+function Evidence({ file, alt, caption, className = "", width, height }) {
   return (
     <figure className={`commercial-evidence ${className}`}>
-      <img src={`/images/commercial/${file}`} alt={alt} loading="lazy" />
+      <img src={`/images/commercial/${file}`} alt={alt} width={width} height={height} loading="lazy" decoding="async" />
       <figcaption>
         {caption}
         <a className="commercial-evidence-link" href={`/images/commercial/${file}`} target="_blank" rel="noreferrer" aria-label={`${alt} 이미지 크게 보기 (새 탭)`}>이미지 크게 보기 ↗</a>
@@ -27,15 +27,9 @@ export default function CommercialProjectPage() {
             <p className="commercial-eyebrow">
               COMMERCIAL WORK / UI DESIGN & IMPLEMENTATION
             </p>
-            <h1>
-              공통 UI와 운영 목적에 맞춰
-              <br />
-              화면을 구성하고 구현한 실무
-            </h1>
+            <h1>웹 UI 설계부터 구현과 운영까지</h1>
             <p className="commercial-lead">
-              서비스별 차이를 유지하며 반복 UI를 맞추고, 복잡한 상품 정보를
-              모바일에 맞게 구성했습니다. 로그인 통합, 상시 특가 영역과 상담 랜딩을 설계하고, 화면 디자인과 HTML·CSS를 직접 작업하며
-              개발자와 동작을 조율했습니다.
+            쇼핑몰과 서비스 사이트에서 사용자가 필요한 기능을 쉽게 찾도록 화면 구조를 설계했습니다. 여러 화면에 공통 UI 기준을 적용하고, HTML/CSS 퍼블리싱과 개발 반영 후 화면 검수를 맡았습니다.
             </p>
             <dl className="commercial-meta">
               <div>
@@ -51,7 +45,7 @@ export default function CommercialProjectPage() {
                 <dd>
                   화면 구조·UI 디자인·반응형 HTML/CSS
                   <br />
-                  개발 반영 후 화면 수정·커밋
+                  React 환경의 UI 수정 및 구현 검수
                 </dd>
               </div>
               <div>
@@ -68,17 +62,193 @@ export default function CommercialProjectPage() {
               식별 정보를 가린 편집본이며, 사례에 필요한 영역만 제시합니다.
             </p>
             <nav className="commercial-index" aria-label="실무 사례 목차">
-              <a href="#shared-ui">01 공통 서비스 UI</a>
+              <a href="#mro-ui">01 MRO 폐쇄몰</a>
               <a href="#shared-css">02 공통 버튼 CSS</a>
-              <a href="#login-ui">03 로그인 통합</a>
-              <a href="#mobile-ui">04 상품·주문 정보</a>
-              <a href="#discount-ui">05 할인 상품 운영</a>
-              <a href="#consulting-ui">06 상담 랜딩</a>
+              <a href="#mobile-ui">03 상품·주문 정보</a>
+              <a href="#login-ui">04 로그인·회원가입</a>
+              <a href="#category-ui">05 전체 카테고리</a>
+              <a href="#shared-ui">06 공통 서비스 UI</a>
+              <a href="#discount-ui">07 할인 상품 운영</a>
+              <a href="#consulting-ui">08 상담 랜딩</a>
             </nav>
           </header>
 
+          <section id="mro-ui" className="commercial-section">
+            <p className="commercial-eyebrow">01 / MRO PROCUREMENT</p>
+            <h2>MRO 폐쇄몰 첫 화면에 검색과 구매의뢰를 배치했습니다</h2>
+            <p className="commercial-lead">
+              2015년 구축 후 처음 개편한 기관 전용 자재 구매 사이트입니다.
+              직원들이 필요한 자재를 찾거나 구매를 의뢰하는 두 업무를 기준으로 메인을 재구성했습니다.
+            </p>
+            <div className="commercial-copy-grid">
+              <div>
+                <h3>이전: 배너 중심의 메인</h3>
+                <p>검색창은 화면 왼쪽에, 구매의뢰는 상단 메뉴에 있었습니다. 화면에서 가장 큰 영역은 안내 배너가 차지했습니다.</p>
+              </div>
+              <div>
+                <h3>개편: 검색과 구매의뢰를 첫 화면에</h3>
+                <p>우선순위가 낮은 배너를 걷어내고, 자재를 찾는 검색창과 필요한 품목을 요청하는 구매의뢰 버튼을 나란히 배치했습니다.</p>
+              </div>
+            </div>
+            <div className="commercial-mro-comparison">
+              <Evidence file="mro-before.png" alt="왼쪽에 작은 검색창과 중앙에 큰 안내 배너가 있는 이전 메인" caption="개편 전 / 검색은 왼쪽, 구매의뢰는 상단 메뉴" width={1092} height={419} />
+              <Evidence file="mro-after.png" alt="검색창과 구매의뢰 버튼을 나란히 배치한 개편 후 메인" caption="개편 후 / 검색과 구매의뢰를 메인 중앙에 배치" width={1279} height={455} />
+            </div>
+            <h3>다른 화면에서도 바로 검색하고 구매의뢰</h3>
+            <p>공통 헤더에도 두 기능을 두어 메인으로 돌아가지 않고 업무를 시작할 수 있도록 구성했습니다.</p>
+            <Evidence file="mro-header.png" alt="검색창과 구매의뢰 버튼이 있는 개편 후 공통 헤더" caption="개편 후 / 다른 화면의 공통 헤더 발췌" width={980} height={77} />
+            <div className="commercial-constraint">
+              <strong>운영 후 사용자 반응</strong>
+              <p>기관 직원들의 반응이 좋았다는 의견을 MRO 담당자를 통해 전달받았습니다. 정량 지표는 별도로 수집하지 않았습니다.</p>
+            </div>
+          </section>
+          <section id="shared-css" className="commercial-section ui-proof">
+            <p className="commercial-eyebrow">02 / SHARED CSS</p>
+            <h2>공통 버튼 클래스로<br />색상 변경을 일괄 반영했습니다</h2>
+            <div className="commercial-copy-grid">
+              <div><h3>초기 판단 · UI의 색상 사용 절제</h3><p>상품 이미지와 콘텐츠에 브랜드 블루가 많이 사용돼, 주요 버튼에는 다크 컬러 #1F2937을 적용했습니다. 주요·보조 버튼의 스타일을 공통 클래스로 나눠 관리했습니다.</p></div>
+              <div><h3>변경 대응 · 브랜드 색상 적용</h3><p>브랜드 색상 적용 요청에 따라 .Abut의 배경색을 #007AC1로 수정했습니다. 해당 클래스를 사용하는 버튼에 변경 사항을 한 번에 반영했습니다. .Bbut는 보조 버튼의 스타일입니다.</p></div>
+            </div>
+            <div className="ui-proof__grid">
+              <UiEvidence file="button-before.jpg" alt="다크 컬러의 기존 담기 버튼" caption="변경 전 · #1F2937" compact />
+              <UiEvidence file="button-after.jpg" alt="브랜드 블루를 적용한 담기 버튼" caption="변경 후 · #007AC1" compact />
+            </div>
+            <h3>직접 작성한 공통 CSS</h3>
+            <UiEvidence file="button-css.jpg" alt="Abut와 Bbut로 주요·보조 버튼 스타일을 관리한 실제 CSS" caption="실제 클래스명 유지 · .Abut 주요 버튼 / .Bbut 보조 버튼" compact />
+            <h3>다른 화면의 적용 모습</h3>
+            <div className="ui-proof__grid ui-proof__grid--three">
+              <UiEvidence file="button-more.jpg" alt="목록 더보기 버튼" caption="목록 더보기" compact />
+              <UiEvidence file="button-event.jpg" alt="진행 중인 이벤트와 종료된 이벤트 버튼" caption="이벤트 전환" compact />
+              <UiEvidence file="button-document.jpg" alt="인증서와 사용설명서 버튼" caption="자료 확인" compact />
+            </div>
+          </section>
+          <section id="mobile-ui" className="commercial-section">
+            <p className="commercial-eyebrow">03 / RESPONSIVE UI</p>
+            <h2>
+              옵션 선택부터 장바구니 담기 확인까지 정리했습니다
+            </h2>
+            <p className="commercial-lead">
+              2015년 모바일 구축 이후, 2025년 말~2026년 초 리뉴얼에서 옵션
+              그룹과 상품·주문 정보의 배치를 다시 정리했습니다.
+            </p>
+            <p className="commercial-constraint">
+              <strong>제작 조건</strong> 상품 상세 설명은 카탈로그 이미지를
+              그대로 사용하는 방식이었습니다. 해당 영역을 유지하면서 옵션 선택과
+              상품·주문 정보의 모바일 배치를 개선했습니다.
+            </p>
+            <div className="commercial-mobile-grid">
+              <div>
+                <h3>옵션 전체 구성을 파악할 수 있도록</h3>
+                <p>
+                  여러 상품의 옵션이 길게 이어져 모바일에서 전체 구성을 파악하기
+                  어려웠습니다. 옵션 그룹을 접고 펼쳐 필요한 묶음을 확인하도록
+                  제안했습니다.
+                </p>
+                <h3>직접 구성하고 구현한 화면</h3>
+                <p>
+                  PC의 가로 표 정보를 모바일의 상품별 세로 블록으로
+                  재배치했습니다. 그룹 제목, 상품 정보, 수량 입력과 담기 버튼을
+                  구성하고 반응형 HTML·CSS를 직접 작업했습니다.
+                </p>
+                <h3>동작 설계와 개발 협업</h3>
+                <p>
+                  첫 그룹만 열고 다른 그룹을 열면 기존 그룹이 닫히도록 동작을
+                  정의하고, 세부 구현은 개발자에게 요청했습니다. 현재 운영
+                  화면은 그룹이 모두 열린 상태로 시작하며, 접기·펼치기는
+                  작동합니다.
+                </p>
+                <p className="commercial-note">
+                  이미지는 옵션 일부를 접은 상태입니다. 요청한 초기 상태·그룹 간
+                  연동까지 구현됐다는 의미는 아닙니다.
+                </p>
+              </div>
+              <div className="commercial-product-comparison">
+                <Evidence file="product-desktop-fields.png" alt="데스크톱 상품 표의 가격·재고·수량·담기 영역" caption="데스크톱 / 회사·상품 식별정보가 있는 열을 제외한 구매 정보" />
+                <Evidence file="options.png" alt="접힌 옵션 그룹과 펼친 모바일 상품 정보 블록" caption="모바일 / 일부 그룹을 접은 상태의 비식별 편집본" />
+                <p className="commercial-note">서로 다른 상품의 화면이며, 금액이 아닌 정보 배치 방식을 비교합니다. 초기에는 전체 그룹이 열려 있으며 그룹 간 자동 연동은 미반영입니다.</p>
+              </div>
+            </div>
+            <div className="commercial-copy-grid commercial-cart-feedback">
+              <div>
+                <h3>담기 이후의 결과 확인</h3>
+                <p>이전에는 담기 버튼을 눌러도 결과를 알려주는 표시가 없었습니다. 같은 화면에서 장바구니에 담겼다는 메시지를 확인하도록 구성했습니다.</p>
+              </div>
+              <Evidence file="cart-confirmation.png" alt="상품을 장바구니에 담았다는 안내 메시지" caption="현재 / 장바구니에 담긴 결과를 화면 안에서 안내" />
+            </div>
+            <div className="commercial-mobile-grid commercial-mobile-grid--checkout">
+              <div>
+                <h3>상품 정보·주문금액·증빙정보를 구분</h3>
+                <p>
+                  상품별 정보와 주문 전체의 금액을 서로 다른 영역으로
+                  묶었습니다. 금액 영역은 구매액·부가세·배송비·합계를 항목별로
+                  정렬하고, 증빙정보는 별도 입력 영역에 배치했습니다.
+                </p>
+                <p>
+                  정보 묶음과 화면 디자인, HTML·CSS를 직접 구성했습니다. 이번
+                  사례는 해당 영역의 정보 배치와 반응형 구현을 다룹니다.
+                </p>
+                <p className="commercial-note">
+                  결제수단 선택과 배송문의 영역은 사례 범위에서 제외했습니다.
+                </p>
+                <h3>구현 환경에서 이어지는 작업</h3>
+                <p>
+                  퍼블리싱 결과를 개발팀에 전달한 뒤에도 React 파일의 화면
+                  구조와 CSS를 수정하고 커밋했습니다. 홈페이지는 인수인계받은
+                  절차에 따라 운영 서버 반영까지 담당합니다.
+                </p>
+              </div>
+              <div className="commercial-order-comparison">
+                <Evidence file="order-before.png" alt="이전 모바일 주문 정보 배치" caption="이전 / 표와 행 구분 중심" />
+                <Evidence file="order-after.png" alt="현재 모바일 상품·주문금액·증빙정보 구분" caption="현재 / 정보 영역별 구분" />
+                <p className="commercial-note">상품과 주문 조건이 다른 화면입니다. 정보 배치를 비교하며, 이전 화면의 쿠폰은 현재 운영 기능이 아닙니다.</p>
+              </div>
+            </div>
+          </section>
+          <section id="login-ui" className="commercial-section">
+            <p className="commercial-eyebrow">04 / ACCOUNT ENTRY</p>
+            <h2>로그인과 회원가입을 반응형 흐름으로 통합했습니다</h2>
+            <div className="commercial-copy-grid">
+              <div><h3>PC·모바일에서 달랐던 진입 경로</h3>
+                <p>데스크톱과 모바일 쇼핑몰을 따로 운영하면서 입력창과 로그인 방법, 회원가입 경로의 배치도 달랐습니다. 반응형 전환에 맞춰 로그인 UI를 공통 구조로 교체했습니다.</p></div>
+              <div><h3>로그인 방법과 다음 행동을 명확하게</h3>
+                <p>입력창 위에 항목명을 두고, 기본 로그인과 소셜 로그인, 회원가입, 비회원 주문조회를 한 화면에 배치했습니다. 화면 구성과 HTML·CSS를 직접 작업했습니다.</p></div>
+            </div>
+            <div className="commercial-login-grid">
+              <Evidence file="login-desktop-before.png" alt="이전 데스크톱 로그인 화면" caption="이전 데스크톱 / 입력창 옆 로그인 버튼과 하단의 계정·소셜 로그인 경로" />
+              <Evidence file="login-mobile-before.png" alt="이전 모바일 로그인 화면" caption="이전 모바일 / 기본 로그인과 계정 찾기·회원가입" />
+              <Evidence file="login-current.png" alt="현재 공통 로그인 UI" caption="현재 공통 UI / 로그인 방법·회원가입·비회원 주문조회 경로" />
+            </div>
+            <div className="commercial-copy-grid commercial-account-addition">
+              <div>
+                <h3>회원가입의 약관 동의도 공통화</h3>
+                <p>이전 모바일 화면에서 한 번에 받던 약관 동의를 항목별로 나눴습니다. 필수 약관은 각각 동의하도록 하고, 간편가입 경로는 별도로 배치했습니다.</p>
+              </div>
+              <Evidence file="signup-current.png" alt="필수 약관을 항목별로 동의하고 간편가입을 별도로 선택하는 화면" caption="현재 / 약관 본문은 비공개 처리" />
+            </div>
+          </section>
+          <section id="category-ui" className="commercial-section">
+            <p className="commercial-eyebrow">05 / CATEGORY NAVIGATION</p>
+            <h2>전체 카테고리를 대분류별 가로 목록으로 재배치했습니다</h2>
+            <p className="commercial-lead">
+              모든 분류를 한 페이지에 보여주는 조건은 유지했습니다.
+              하위 항목 수가 늘어날 때 분류 사이에 큰 빈 공간이 생기지 않도록 목록 방향을 바꿨습니다.
+            </p>
+            <div className="commercial-process-grid">
+              <div>
+                <h3>이전: 대분류별 세로 열</h3>
+                <p>가장 긴 열이 끝나야 다음 대분류가 시작돼, 항목이 적은 열 아래에 빈 공간이 남았습니다.</p>
+                <Evidence file="category-before-columns.png" alt="여러 대분류가 세로 열로 나란히 늘어선 이전 카테고리" caption="이전 / 대분류별 고정 열" />
+                <Evidence file="category-before-gap.png" alt="한 열만 길게 이어져 왼쪽에 크게 빈 공간이 생긴 이전 카테고리" caption="이전 / 항목 수 차이로 생긴 빈 공간" />
+              </div>
+              <div>
+                <h3>현재: 대분류별 가로 목록</h3>
+                <p>하위 항목이 많으면 같은 대분류 안에서 줄이 바뀌고, 다음 대분류는 그 목록 바로 아래에서 시작합니다.</p>
+                <Evidence file="category-after.png" alt="대분류 이름 아래 하위 항목을 가로로 펼치고 다음 분류를 이어 배치한 화면" caption="현재 / 하위 항목은 같은 대분류 안에서 줄바꿈" />
+              </div>
+            </div>
+          </section>
           <section id="shared-ui" className="commercial-section">
-            <p className="commercial-eyebrow">01 / SHARED UI</p>
+            <p className="commercial-eyebrow">06 / SHARED UI</p>
             <h2>
               같은 서비스군의 표현을 맞추고,
               <br />
@@ -125,124 +295,8 @@ export default function CommercialProjectPage() {
               않습니다.
             </p>
           </section>
-
-          <section id="shared-css" className="commercial-section ui-proof">
-            <p className="commercial-eyebrow">02 / SHARED CSS</p>
-            <h2>공통 버튼 클래스로<br />색상 변경을 일괄 반영했습니다</h2>
-            <div className="commercial-copy-grid">
-              <div><h3>초기 판단 · UI의 색상 사용 절제</h3><p>상품 이미지와 콘텐츠에 브랜드 블루가 많이 사용돼, 주요 버튼에는 다크 컬러 #1F2937을 적용했습니다. 주요·보조 버튼의 스타일을 공통 클래스로 나눠 관리했습니다.</p></div>
-              <div><h3>변경 대응 · 브랜드 색상 적용</h3><p>브랜드 색상 적용 요청에 따라 .Abut의 배경색을 #007AC1로 수정했습니다. 해당 클래스를 사용하는 버튼에 변경 사항을 한 번에 반영했습니다. .Bbut는 보조 버튼의 스타일입니다.</p></div>
-            </div>
-            <div className="ui-proof__grid">
-              <UiEvidence file="button-before.jpg" alt="다크 컬러의 기존 담기 버튼" caption="변경 전 · #1F2937" compact />
-              <UiEvidence file="button-after.jpg" alt="브랜드 블루를 적용한 담기 버튼" caption="변경 후 · #007AC1" compact />
-            </div>
-            <h3>직접 작성한 공통 CSS</h3>
-            <UiEvidence file="button-css.jpg" alt="Abut와 Bbut로 주요·보조 버튼 스타일을 관리한 실제 CSS" caption="실제 클래스명 유지 · .Abut 주요 버튼 / .Bbut 보조 버튼" compact />
-            <h3>다른 화면의 적용 모습</h3>
-            <div className="ui-proof__grid ui-proof__grid--three">
-              <UiEvidence file="button-more.jpg" alt="목록 더보기 버튼" caption="목록 더보기" compact />
-              <UiEvidence file="button-event.jpg" alt="진행 중인 이벤트와 종료된 이벤트 버튼" caption="이벤트 전환" compact />
-              <UiEvidence file="button-document.jpg" alt="인증서와 사용설명서 버튼" caption="자료 확인" compact />
-            </div>
-          </section>
-
-          <section id="login-ui" className="commercial-section">
-            <p className="commercial-eyebrow">03 / LOGIN CONSISTENCY</p>
-            <h2>분리 운영하던 로그인 화면을<br />공통 구조로 정리했습니다</h2>
-            <div className="commercial-copy-grid">
-              <div><h3>PC·모바일에서 달랐던 진입 경로</h3>
-                <p>데스크톱과 모바일 쇼핑몰을 따로 운영하면서 입력창과 로그인 방법, 회원가입 경로의 배치도 달랐습니다. 반응형 전환에 맞춰 로그인 UI를 공통 구조로 교체했습니다.</p></div>
-              <div><h3>로그인 방법과 다음 행동을 명확하게</h3>
-                <p>입력창 위에 항목명을 두고, 기본 로그인과 소셜 로그인, 회원가입, 비회원 주문조회를 한 화면에 배치했습니다. 화면 구성과 HTML·CSS를 직접 작업했습니다.</p></div>
-            </div>
-            <div className="commercial-login-grid">
-              <Evidence file="login-desktop-before.png" alt="이전 데스크톱 로그인 화면" caption="이전 데스크톱 / 입력창 옆 로그인 버튼과 하단의 계정·소셜 로그인 경로" />
-              <Evidence file="login-mobile-before.png" alt="이전 모바일 로그인 화면" caption="이전 모바일 / 기본 로그인과 계정 찾기·회원가입" />
-              <Evidence file="login-current.png" alt="현재 공통 로그인 UI" caption="현재 공통 UI / 로그인 방법·회원가입·비회원 주문조회 경로" />
-            </div>
-          </section>
-
-          <section id="mobile-ui" className="commercial-section">
-            <p className="commercial-eyebrow">04 / RESPONSIVE UI</p>
-            <h2>
-              길게 나열된 옵션을 묶고,
-              <br />
-              상품 정보를 모바일 블록으로 구성했습니다
-            </h2>
-            <p className="commercial-lead">
-              2015년 모바일 구축 이후, 2025년 말~2026년 초 리뉴얼에서 옵션
-              그룹과 상품·주문 정보의 배치를 다시 정리했습니다.
-            </p>
-            <p className="commercial-constraint">
-              <strong>제작 조건</strong> 상품 상세 설명은 카탈로그 이미지를
-              그대로 사용하는 방식이었습니다. 해당 영역을 유지하면서 옵션 선택과
-              상품·주문 정보의 모바일 배치를 개선했습니다.
-            </p>
-            <div className="commercial-mobile-grid">
-              <div>
-                <h3>옵션 전체 구성을 파악할 수 있도록</h3>
-                <p>
-                  여러 상품의 옵션이 길게 이어져 모바일에서 전체 구성을 파악하기
-                  어려웠습니다. 옵션 그룹을 접고 펼쳐 필요한 묶음을 확인하도록
-                  제안했습니다.
-                </p>
-                <h3>직접 구성하고 구현한 화면</h3>
-                <p>
-                  PC의 가로 표 정보를 모바일의 상품별 세로 블록으로
-                  재배치했습니다. 그룹 제목, 상품 정보, 수량 입력과 담기 버튼을
-                  구성하고 반응형 HTML·CSS를 직접 작업했습니다.
-                </p>
-                <h3>동작 설계와 개발 협업</h3>
-                <p>
-                  첫 그룹만 열고 다른 그룹을 열면 기존 그룹이 닫히도록 동작을
-                  정의하고, 세부 구현은 개발자에게 요청했습니다. 현재 운영
-                  화면은 그룹이 모두 열린 상태로 시작하며, 접기·펼치기는
-                  작동합니다.
-                </p>
-                <p className="commercial-note">
-                  이미지는 옵션 일부를 접은 상태입니다. 요청한 초기 상태·그룹 간
-                  연동까지 구현됐다는 의미는 아닙니다.
-                </p>
-              </div>
-              <div className="commercial-product-comparison">
-                <Evidence file="product-desktop-fields.png" alt="데스크톱 상품 표의 가격·재고·수량·담기 영역" caption="데스크톱 / 회사·상품 식별정보가 있는 열을 제외한 구매 정보" />
-                <Evidence file="options.png" alt="접힌 옵션 그룹과 펼친 모바일 상품 정보 블록" caption="모바일 / 일부 그룹을 접은 상태의 비식별 편집본" />
-                <p className="commercial-note">서로 다른 상품의 화면이며, 금액이 아닌 정보 배치 방식을 비교합니다. 초기에는 전체 그룹이 열려 있으며 그룹 간 자동 연동은 미반영입니다.</p>
-              </div>
-            </div>
-            <div className="commercial-mobile-grid commercial-mobile-grid--checkout">
-              <div>
-                <h3>상품 정보·주문금액·증빙정보를 구분</h3>
-                <p>
-                  상품별 정보와 주문 전체의 금액을 서로 다른 영역으로
-                  묶었습니다. 금액 영역은 구매액·부가세·배송비·합계를 항목별로
-                  정렬하고, 증빙정보는 별도 입력 영역에 배치했습니다.
-                </p>
-                <p>
-                  정보 묶음과 화면 디자인, HTML·CSS를 직접 구성했습니다. 이번
-                  사례는 해당 영역의 정보 배치와 반응형 구현을 다룹니다.
-                </p>
-                <p className="commercial-note">
-                  결제수단 선택과 배송문의 영역은 사례 범위에서 제외했습니다.
-                </p>
-                <h3>구현 환경에서 이어지는 작업</h3>
-                <p>
-                  퍼블리싱 결과를 개발팀에 전달한 뒤에도 React 파일의 화면
-                  구조와 CSS를 수정하고 커밋했습니다. 홈페이지는 인수인계받은
-                  절차에 따라 운영 서버 반영까지 담당합니다.
-                </p>
-              </div>
-              <div className="commercial-order-comparison">
-                <Evidence file="order-before.png" alt="이전 모바일 주문 정보 배치" caption="이전 / 표와 행 구분 중심" />
-                <Evidence file="order-after.png" alt="현재 모바일 상품·주문금액·증빙정보 구분" caption="현재 / 정보 영역별 구분" />
-                <p className="commercial-note">상품과 주문 조건이 다른 화면입니다. 정보 배치를 비교하며, 이전 화면의 쿠폰은 현재 운영 기능이 아닙니다.</p>
-              </div>
-            </div>
-          </section>
-
           <section id="discount-ui" className="commercial-section">
-            <p className="commercial-eyebrow">05 / PRODUCT EXPOSURE & INFORMATION</p>
+            <p className="commercial-eyebrow">07 / PRODUCT EXPOSURE & INFORMATION</p>
             <h2>
               할인 상품의 노출 방식과
               <br />
@@ -291,7 +345,7 @@ export default function CommercialProjectPage() {
             </div>
           </section>
           <section id="consulting-ui" className="commercial-section">
-            <p className="commercial-eyebrow">06 / CONSULTATION LANDING</p>
+            <p className="commercial-eyebrow">08 / CONSULTATION LANDING</p>
             <h2>상담 신청 목적에 맞춰<br />원페이지 랜딩을 제안했습니다</h2>
             <div className="commercial-copy-grid">
               <div><h3>목적에 맞는 페이지 구성</h3><p>담당자가 구성 방향을 정하기 어려워하던 상황에서, 상담을 받는 목적에 맞춰 원페이지 랜딩을 추천했습니다. 사업 소개와 제품 안내, 컨설팅 절차를 순서대로 구성하고 마지막에 상담 요청 버튼을 배치했습니다.</p></div>
