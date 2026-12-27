@@ -256,3 +256,28 @@
     gap: 0;
   }
 }
+
+.commercial-mro-requests {
+  scroll-margin-top: 90px;
+}
+.commercial-mro-requests > .commercial-evidence {
+  margin-top: 24px;
+}
+.commercial-mro-requests__views {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  align-items: start;
+  gap: 32px;
+}
+.commercial-mro-requests__views .commercial-evidence {
+  margin-top: 20px;
+}
+.commercial-mro-requests__views > :first-child .commercial-evidence {
+  max-width: 352px;
+}
+@media (max-width: 760px) {
+  .commercial-mro-requests__views {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+}

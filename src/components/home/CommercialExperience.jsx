@@ -3,7 +3,7 @@ import "../../styles/commercial.css";
 import Container from "../common/Container";
 
 const cases = [
-  { title: "MRO 폐쇄몰을 검색과 구매의뢰 중심으로 개편", description: "배너를 걷어내고 메인과 공통 헤더에서 검색과 구매의뢰를 시작할 수 있도록 화면을 재구성했습니다.", scope: "B2B 업무 흐름 · 화면 구조", anchor: "mro-ui" },
+  { title: "MRO 폐쇄몰을 검색과 구매의뢰 중심으로 개편", description: "메인과 공통 헤더에 검색과 구매의뢰를 배치했습니다. 의뢰 목록은 요약과 상세로 나눠 모바일에서도 진행 상태를 확인하고, 상품이 등록되면 목록에서 주문으로 이어지도록 설계했습니다.", scope: "B2B 업무 흐름 · 화면 구조", anchor: "mro-ui" },
   { title: "공통 버튼 CSS와 색상 변경 대응", description: "주요·보조 버튼 스타일을 공통 클래스로 관리했습니다. 브랜드 색상 변경 요청에 따라 주요 버튼 클래스의 색상을 수정하고 여러 화면에 일괄 반영했습니다.", scope: "공통 CSS · 변경 관리", anchor: "shared-css" },
   { title: "상품 옵션 선택부터 장바구니 담기 확인까지", description: "PC 표를 모바일 상품 블록으로 재배치하고 옵션을 그룹으로 묶었습니다. 장바구니에 담긴 결과를 안내하고, 모바일 주문 정보도 항목별로 나눴습니다.", scope: "반응형 UI · 구현", anchor: "mobile-ui" },
   { title: "로그인과 회원가입의 반응형 통합", description: "별도로 운영하던 PC와 모바일의 로그인과 약관 동의 방식을 정리하고, 로그인·회원가입·비회원 주문조회 경로를 공통 구조로 구성했습니다.", scope: "UI 공통화 · 구현", anchor: "login-ui" },

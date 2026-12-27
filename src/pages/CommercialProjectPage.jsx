@@ -29,7 +29,9 @@ export default function CommercialProjectPage() {
             </p>
             <h1>웹 UI 설계부터 구현과 운영까지</h1>
             <p className="commercial-lead">
-            쇼핑몰과 서비스 사이트에서 사용자가 필요한 기능을 쉽게 찾도록 화면 구조를 설계했습니다. 여러 화면에 공통 UI 기준을 적용하고, HTML/CSS 퍼블리싱과 개발 반영 후 화면 검수를 맡았습니다.
+              기관 전용 구매몰의 첫 화면을 업무 중심으로 바꾸고, 여러 화면에
+              공통 UI 기준을 적용했습니다. 실제 운영 화면을 중심으로 설계 판단과
+              HTML/CSS 구현 범위, 개발팀과 조율한 부분을 나눠 보여드립니다.
             </p>
             <dl className="commercial-meta">
               <div>
@@ -62,7 +64,7 @@ export default function CommercialProjectPage() {
               식별 정보를 가린 편집본이며, 사례에 필요한 영역만 제시합니다.
             </p>
             <nav className="commercial-index" aria-label="실무 사례 목차">
-              <a href="#mro-ui">01 MRO 폐쇄몰</a>
+              <a href="#mro-ui">01 MRO 폐쇄몰: 검색·구매의뢰</a>
               <a href="#shared-css">02 공통 버튼 CSS</a>
               <a href="#mobile-ui">03 상품·주문 정보</a>
               <a href="#login-ui">04 로그인·회원가입</a>
@@ -101,6 +103,46 @@ export default function CommercialProjectPage() {
               <strong>운영 후 사용자 반응</strong>
               <p>기관 직원들의 반응이 좋았다는 의견을 MRO 담당자를 통해 전달받았습니다. 정량 지표는 별도로 수집하지 않았습니다.</p>
             </div>
+            <section className="commercial-case-part commercial-mro-requests" id="mro-purchase-requests" aria-labelledby="mro-requests-title">
+              <h3 id="mro-requests-title">구매의뢰 33개 항목을 목록 요약과 상세 정보로 구분</h3>
+              <p>기존에는 33개 항목이 한 표에 나열돼 가로로 밀어야 필요한 정보를 찾을 수 있었고, 모바일에서는 목록을 보기 어려웠습니다.</p>
+              <Evidence
+                file="mro-requests-before.png"
+                alt="여러 열과 가로 스크롤바가 보이는 기존 구매의뢰 표"
+                caption="개편 전 / 가로 스크롤이 필요한 구매의뢰 목록 일부"
+                width={1094}
+                height={195}
+              />
+              <div className="commercial-mro-requests__views">
+                <div>
+                  <h4>모바일 목록: 진행 상태와 다음 행동</h4>
+                  <p>상세를 접어도 요청인, 상품명, 가격, 진행 상태를 확인할 수 있습니다. 상품이 등록된 건에는 주문 페이지 링크를 표시해 목록에서 바로 이동하도록 설계했습니다.</p>
+                  <Evidence
+                    file="mro-requests-mobile.png"
+                    alt="등록완료 건에는 쇼핑몰 링크가 있고, 1차승인 건에는 링크가 없는 모바일 의뢰 목록"
+                    caption="개편 후 / 상세를 접은 모바일 목록"
+                    width={352}
+                    height={467}
+                  />
+                </div>
+                <div>
+                  <h4>PC 상세: 필요한 정보를 업무별로 확인</h4>
+                  <p>요청과 승인 상태, 상품과 규격, 가격과 견적 비교, 참조 링크와 첨부 파일을 구분했습니다. 목록에서 판단한 뒤 추가로 필요한 정보를 펼쳐 볼 수 있도록 구성했습니다.</p>
+                  <Evidence
+                    file="mro-requests-detail.png"
+                    alt="요청 및 승인 상태, 상품 규격, 견적 비교, 첨부 파일 영역을 분리한 PC 상세"
+                    caption="개편 후 / PC 상세 정보 일부"
+                    width={1242}
+                    height={649}
+                  />
+                </div>
+              </div>
+              <p className="commercial-note">실제 운영 화면에서 개인정보와 내부 견적 정보를 가렸습니다.</p>
+              <div className="commercial-constraint">
+                <strong>담당: 구매의뢰 목록·상세 UX/UI 개선</strong>
+                <p>의뢰 내역을 한눈에 파악하고 판단하기 좋았다는 의견을 MRO 운영 담당자를 통해 전달받았습니다.</p>
+              </div>
+            </section>
           </section>
           <section id="shared-css" className="commercial-section ui-proof">
             <p className="commercial-eyebrow">02 / SHARED CSS</p>
